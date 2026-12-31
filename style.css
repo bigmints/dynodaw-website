@@ -1,0 +1,304 @@
+@font-face {
+  font-family: InterTight;
+  src: url(fonts/InterTight-Latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #f6f5ef;
+  --ink: #141412;
+  --accent: #ff5316;
+  --hue: 0deg;
+  --margin: max(5.6vw, (100vw - 1620px) / 2);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 500 16px InterTight, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+button, input { color: inherit; font: inherit; cursor: pointer; border: 0; padding: 0; background: none }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 3px solid #2764d5; outline-offset: 5px }
+.landing {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 77% 61%, #ded9ce, transparent 47%), linear-gradient(115deg, #f9f8f3, #f1f0eb);
+  min-height: max(100svh, min(61vw, 1110px), 690px);
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--margin);
+}
+.landing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(images/grain.png);
+  opacity: .052;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+header, footer, .edge, .player, .track, .label, .swatches, .edge a, .brand, .tour, nav {
+  display: flex;
+  align-items: center;
+}
+header, footer, .edge { justify-content: space-between; z-index: 2 }
+header { height: clamp(85px, 7.4vw, 125px); border-bottom: 1px solid #1616122e }
+.brand { font-size: 36px; font-weight: 880; letter-spacing: -.071em; transform: skew(-11deg); line-height: 1 }
+.brand i {
+  width: .88em;
+  height: .65em;
+  margin-right: .19em;
+  transform: skew(-16deg);
+  background: repeating-linear-gradient(90deg,var(--accent) 0 24%, transparent 24% 38%);
+}
+nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(28px, 3.5vw, 65px); font-size: 15px }
+nav a { position: relative; padding: 13px 0 }
+nav a::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: calc(50% - 3px);
+  height: 7px;
+  width: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform .24s;
+}
+nav a[aria-current]::before, nav a:hover::before { transform: scale(1) }
+.tour {
+  background: var(--ink);
+  color: white;
+  gap: 19px;
+  border-radius: 50px;
+  padding: 0 22px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 570;
+  transition: transform .3s;
+}
+.tour span { font: 22px Arial }
+.tour:hover { transform: translateY(-3px) }
+main { flex: 1; display: flex; align-items: center }
+.copy { position: relative; z-index: 1; padding-bottom: 2vh; animation: arrive .65s ease-out }
+@keyframes arrive { from { opacity: 0; transform: translateY(20px) } }
+.label, .edge {
+  font: 500 clamp(11px, .87vw, 15px) var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  gap: 13px;
+}
+.equalizer { display: flex; align-items: center; gap: 3px; height: 22px }
+.equalizer b {
+  height: 42%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.equalizer b:nth-child(2) { height: 82%; animation-delay: -.2s }
+.equalizer b:nth-child(3) { height: 100%; animation-delay: -.4s }
+.equalizer b:nth-child(4) { height: 65%; animation-delay: -.6s }
+.playing .equalizer b { animation-name: bounce; animation-duration: .77s; animation-iteration-count: infinite }
+@keyframes bounce { 50% { transform: scaleY(.3) } }
+h1 {
+  margin: .13em 0 .18em -.055em;
+  font-size: min(8.35vw, 152px);
+  letter-spacing: -.057em;
+  word-spacing: .045em;
+  font-weight: 710;
+  line-height: 1;
+}
+.copy p {
+  width: min(34vw, 550px);
+  font-size: clamp(19px, 1.72vw, 31px);
+  letter-spacing: -.022em;
+  line-height: 1.4;
+  font-weight: 430;
+  color: #4a4946;
+  text-wrap: pretty;
+}
+.player { gap: clamp(17px, 1.6vw, 30px); margin-top: clamp(36px, 3.8vw, 74px) }
+#play {
+  background: var(--accent);
+  width: clamp(65px, 5.4vw, 100px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: transform .27s ease, background .5s;
+}
+#play:hover { transform: scale(1.08) }
+#play:active { transform: scale(.94) }
+#play i {
+  width: 30%;
+  height: 32%;
+  background: white;
+  clip-path: polygon(13% 0,100% 50%,13% 100%);
+}
+.playing #play i { clip-path: polygon(10% 0,38% 0,38% 100%,62% 100%,62% 0,90% 0,90% 100%,10% 100%) }
+.transport { width: clamp(238px, 23vw, 400px) }
+.seek { height: 44px; position: relative }
+.seek > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0 }
+.seek input { opacity: 0 }
+.seek:focus-within:has(:focus-visible) { outline: 2px solid #2764d5 }
+.track { height: 33px; gap: 5px; white-space: nowrap }
+.track strong { font-size: clamp(14px,1.05vw,18px); font-weight: 620; letter-spacing: -.01em; margin-right: auto }
+time { font: 12px var(--mono); margin-right: 8px; color: #565551 }
+.track button { display: grid; place-items: center; width: 25px; height: 34px }
+.track button i {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(0 0,80% 47%,80% 0,100% 0,100% 100%,80% 100%,80% 53%,0 100%);
+}
+#prev { transform: scaleX(-1) }
+.track button:hover { color: var(--accent) }
+.art {
+  position: absolute;
+  width: min(49vw, 890px);
+  aspect-ratio: 1.5;
+  top: 51%;
+  right: var(--margin);
+  transform: translate(1%, -50%);
+  animation: load-tape .9s cubic-bezier(.18,.86,.33,1);
+  pointer-events: none;
+}
+@keyframes load-tape { from { opacity: 0; translate: 9% 5%; rotate: 8deg } }
+#ribbon { width: 180%; height: 200%; position: absolute; top: -50%; left: -39% }
+.float { animation: drift 7s ease-in-out infinite; position: absolute; inset: 0 }
+@keyframes drift { 50% { transform: translateY(-2%) rotate(1deg) } }
+.tape {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1250px) rotateZ(-14deg) rotateY(-11deg) rotateX(11deg) rotateY(var(--x,0deg)) rotateX(var(--y,0deg));
+  transition: transform .8s cubic-bezier(.2,.76,.27,1), filter .6s ease;
+  filter: hue-rotate(var(--hue)) drop-shadow(0 5px 0 #661e05) drop-shadow(0 5px 0 #2e1006) drop-shadow(-8px 25px 16px #34160636);
+}
+.tape img, .reel { position: absolute }
+.tape img { width: 100%; height: 100% }
+.reel {
+  left: 29.3%;
+  top: 46.15%;
+  width: 12.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url(images/cassette.webp) 26.3% 45.2% / 793.65% auto;
+  animation: spin 2.5s linear infinite paused;
+}
+.reel.right { left: 70.15%; background-position: 73.06% 45.2%; animation-duration: 2.15s }
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0) }
+  to { transform: translate(-50%, -50%) rotate(360deg) }
+}
+.playing .reel { animation-play-state: running }
+.edge { margin-bottom: clamp(30px,3.1vw,58px); font-size: 11px }
+.edge a, .swatches { gap: 14px }
+.edge i { display: grid; place-items: center; border: 1px solid #19191555; width: 36px; height: 36px; border-radius: 50%; font: 20px Arial }
+.edge a:hover i { background: var(--ink); color: white }
+.swatches span { margin-right: 5px }
+.swatches button { width: 21px; height: 21px; border-radius: 50%; background: var(--color); transition: transform .25s }
+.swatches button:hover { transform: scale(1.15) }
+.swatches [aria-pressed=true] { outline: 1px solid var(--ink); outline-offset: 4px }
+#studio {
+  background: #181817;
+  color: var(--paper);
+  text-align: center;
+  padding: clamp(70px,7vw,140px) var(--margin);
+  overflow: hidden;
+}
+#studio .label { color: var(--accent); justify-content: center; margin-bottom: 20px }
+h2 { font-size: clamp(54px,6vw,108px); letter-spacing: -.045em; line-height: 1; font-weight: 650 }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 40px auto 20px }
+.choices button { padding: 13px 24px; font-size: 16px; border-radius: 30px; border: 1px solid #ffffff45 }
+.choices button:hover { background: #323232 }
+.choices [aria-pressed=true], .choices [aria-pressed=true]:hover { background: var(--paper); color: var(--ink) }
+#studio p, details p { font-size: clamp(17px, 1.35vw, 23px); line-height: 1.5; font-weight: 400 }
+#studio p { color: #cecdc8; margin: 0 auto 40px; text-wrap: balance }
+.screen { max-width: 1170px; width: 100%; cursor: zoom-in; transition: transform .4s }
+.screen:hover { transform: scale(1.012) }
+.screen img, dialog img { display: block; width: 100%; aspect-ratio: 2560 / 1800 }
+dialog { padding: 0; background: transparent; border: 0; max-width: 97vw; max-height: 96dvh; width: min(97vw, 130dvh) }
+dialog::backdrop { background: #000e }
+dialog button { position: fixed; right: 16px; top: 16px; width: 44px; height: 44px; font-size: 25px; background: var(--paper); border-radius: 50% }
+#faq { display: grid; grid-template-columns: 35% 1fr; padding: 9vw var(--margin) }
+details { border-top: 1px solid #19191540 }
+details:last-child { border-bottom: 1px solid #19191540 }
+summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: clamp(21px, 2vw, 36px); letter-spacing: -.03em; padding: 24px 0; gap: 15px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-weight: 400 }
+details[open] summary::after { content: "−" }
+details p { margin: 0 0 26px; color: #53534e; max-width: 60ch }
+footer { margin: 0 var(--margin); padding: 35px 0; border-top: 1px solid #19191540 }
+@media (max-width: 1160px) {
+  .track { gap: 2px }
+  time { font-size: 11px; margin-right: 2px }
+}
+@media (max-width: 930px) {
+  .art { width: 47vw }
+  .copy p { width: 39vw }
+  .transport { width: 226px }
+  .track { gap: 1px }
+}
+@media (min-width: 931px) and (min-aspect-ratio: 5/3) {
+  .landing { min-height: max(100svh, min(54vw, 984px), 620px) }
+  .art { width: min(44vw, 800px); top: 52% }
+  header { height: min(6.6vw, 104px) }
+  .edge { margin-bottom: min(2.6vw, 43px) }
+}
+@media (max-width: 780px), (max-width: 1024px) and (orientation: portrait) {
+  .landing { min-height: 100svh }
+  nav, .edge a { display: none }
+  header { height: 76px }
+  .tour { font-size: 14px; padding: 0 17px; height: 41px; gap: 10px }
+  .brand { font-size: 29px }
+  main { flex-direction: column; justify-content: center; padding: 42px 0 0 }
+  .copy { padding: 0; width: 100%; text-align: center }
+  .label { justify-content: center; font-size: 10px }
+  h1 { font-size: min(17.2vw, 104px); margin: .13em 0 .22em }
+  .copy p { font-size: clamp(17px,4.4vw,21px); max-width: 390px; width: 97%; margin: auto; text-wrap: balance }
+  .art { position: relative; width: min(82vw,475px); right: auto; top: auto; transform: none; margin: min(15vw,91px) 0 min(17vw,98px) }
+  .player { justify-content: center; gap: 15px; margin-top: 24px }
+  #play { width: 59px }
+  .transport { width: min(60vw,260px) }
+  .seek { height: 35px }
+  time { font-size: 10px; margin: 0 3px }
+  .track strong { font-size: 13px }
+  .edge { justify-content: center; margin-bottom: 32px }
+  .swatches { gap: 19px }
+  .swatches button { width: 23px; height: 23px }
+  .choices { gap: 5px; margin-top: 26px }
+  .choices button { padding: 11px 12px; font-size: 14px }
+  #studio { padding-inline: 3vw }
+  #studio p { min-height: 3em; padding: 0 12px; margin-bottom: 22px }
+  #faq { display: block; padding-block: 64px }
+  #faq h2 { margin-bottom: 32px }
+  dialog img { width: 165vw; max-width: none }
+}
+@media (max-width: 370px) {
+  .track strong { font-size: 12px }
+  time { font-size: 9px }
+  .track button { width: 21px }
+  .choices button { font-size: 12px; padding-inline: 9px }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .screen {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 66%;
+    }
+    @keyframes reveal {
+      from { opacity: .45; scale: .89; translate: 0 50px }
+      to { opacity: 1; scale: 1; translate: 0 }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { animation-duration: 0s !important; transition: none !important }
+  .reel { display: none }
+}

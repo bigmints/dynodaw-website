@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dyno DAW — Music production for Mac</title>
+  <link rel="canonical" href="https://dynodaw.wobblyworks.com/">
+  <meta property="og:url" content="https://dynodaw.wobblyworks.com/">
+  <meta property="og:title" content="Dyno DAW — Music production for Mac">
+  <meta property="og:image" content="https://dynodaw.wobblyworks.com/images/cassette.webp">
+  <meta name="description" content="Explore Dyno DAW for Mac. Play three original tracks and see how to build beats, write chord progressions and shape sounds.">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="preload" href="fonts/InterTight-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <div class="landing" id="overview">
+    <header>
+      <a class="brand" href="#overview" aria-label="Dyno home"><i></i>Dyno</a>
+      <nav aria-label="Main">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#studio">Features</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="tour" href="#studio">Explore studio <span aria-hidden="true">↘</span></a>
+    </header>
+    <main>
+      <div class="copy">
+        <div class="label"><i class="equalizer" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i> Music production for Mac</div>
+        <h1>Dyno DAW</h1>
+        <p>Build beats, shape sounds, and turn your ideas into full tracks in one fluid workspace.</p>
+        <section class="player" aria-label="Demo player">
+          <audio preload="metadata" src="audio/orange-crush.mp3"></audio>
+          <button id="play" aria-label="Play demo"><i></i></button>
+          <div class="transport">
+            <div class="seek">
+              <canvas aria-hidden="true"></canvas>
+              <input id="position" type="range" min="0" max="32" value="0" step=".05" aria-label="Track position">
+            </div>
+            <div class="track">
+              <strong id="title" aria-live="polite">Orange Crush</strong>
+              <time>0:00 / 0:32</time>
+              <button id="prev" aria-label="Previous track"><i></i></button>
+              <button id="next" aria-label="Next track"><i></i></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="art" aria-hidden="true">
+        <canvas id="ribbon"></canvas>
+        <div class="float">
+          <div class="tape">
+            <img src="images/cassette.webp" alt="" draggable="false" fetchpriority="high">
+            <i class="reel left"></i><i class="reel right"></i>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="edge">
+      <a href="#studio"><i aria-hidden="true">↓</i> Scroll to explore</a>
+      <div class="swatches" role="group" aria-label="Cassette color">
+        <span>Tape color</span>
+        <button aria-label="Orange" aria-pressed="true" data-hue="0" style="--color:#ff5316"></button>
+        <button aria-label="Blue" aria-pressed="false" data-hue="205" style="--color:#395ee9"></button>
+        <button aria-label="Pink" aria-pressed="false" data-hue="310" style="--color:#f1589d"></button>
+        <button aria-label="Green" aria-pressed="false" data-hue="105" style="--color:#269c58"></button>
+      </div>
+    </div>
+  </div>
+  <section id="studio">
+    <div class="features">
+      <div class="label">Inside Dyno</div>
+      <h2>In the studio</h2>
+      <div class="choices" role="group" aria-label="Studio features">
+        <button aria-pressed="true" data-view="editor">Piano roll</button>
+        <button aria-pressed="false" data-view="chords">Chords</button>
+        <button aria-pressed="false" data-view="melody">Melody</button>
+        <button aria-pressed="false" data-view="instruments">Instruments</button>
+      </div>
+      <p aria-live="polite">Stack notes into chords, change their length, and loop a section as you edit.</p>
+    </div>
+    <button class="screen" aria-label="Enlarge studio screenshot">
+      <img src="images/editor.webp" alt="Piano roll showing a layered chord progression in Dyno DAW" loading="lazy">
+    </button>
+  </section>
+  <dialog aria-label="Studio screenshot">
+    <button aria-label="Close screenshot">×</button>
+    <img alt="">
+  </dialog>
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div>
+      <details open>
+        <summary>Can I download Dyno DAW?</summary>
+        <p>The Mac app is in development. Release news and the download link will appear here when it’s ready.</p>
+      </details>
+      <details>
+        <summary>Can I use my own instruments?</summary>
+        <p>Yes. The Mac studio lets you load VST3 instruments alongside the built-in synths.</p>
+      </details>
+      <details>
+        <summary>Do I need a MIDI keyboard?</summary>
+        <p>You can play the on-screen keyboard, draw notes in the piano roll, or start with the chord and melody generators.</p>
+      </details>
+      <details>
+        <summary>What am I hearing in the player?</summary>
+        <p>Three original instrumentals created for this site with Sound. Use the skip buttons to switch tracks, or drag across the waveform to seek.</p>
+      </details>
+    </div>
+  </section>
+  <footer><a class="brand" href="#overview"><i></i>Dyno</a><a href="#overview">Back to top ↑</a></footer>
+</body>
+</html>
